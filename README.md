@@ -35,9 +35,9 @@ Every function returns `{:ok, decoded_json}` (maps with string keys) or `{:error
   (`Usend.new(key, base_url: "https://api.example.com", max_retries: 3, timeout: 10_000)`).
 - Functions: `send_email`, `get_email`, `list_emails`, `update_email`, `cancel_email`, `email_events`, `send_batch`,
   `list_received`, `get_received`, and `create_`/`list_`/`get_`/`update_`/`delete_` for `template`, `domain`,
-  `contact`, `topic`, `broadcast`, `webhook` (plus `api_key`, `segment`, `suppression` with the operations the API
-  has), with extras such as `publish_template`, `verify_domain`, `auto_configure_domain`, `send_broadcast`,
-  `list_webhook_deliveries`, `replay_webhook_delivery`, `add_contact_to_segment`. See the `Usend` module docs.
+  `webhook` (plus `api_key`, `suppression` with the operations the API has), with extras such as `publish_template`,
+  `verify_domain`, `auto_configure_domain`, `list_webhook_deliveries`, `replay_webhook_delivery`. See the `Usend`
+  module docs.
   List functions take an optional query map: `Usend.list_emails(client, %{limit: 20})`.
 - Idempotency: `Usend.send_email(client, email, idempotency_key: Usend.new_idempotency_key())`.
 - Retries: `429 rate_limit_exceeded` honours `retry-after`; idempotent requests (GET, DELETE, or a POST with an
@@ -92,21 +92,16 @@ end
 
 ## More resources
 
-`create_`/`list_`/`get_`/`update_`/`delete_` also exist for `event`, `automation`, `inbox` and `contact_property`.
-Others: `send_event` (returns 202), `duplicate_automation`, `stop_automation`, `list_automation_runs`,
-`get_automation_run`, inbox labels, threads and drafts (`create_inbox_label`, `list_inbox_threads`,
+`create_`/`list_`/`get_`/`update_`/`delete_` also exist for `inbox`.
+Others: inbox labels, threads and drafts (`create_inbox_label`, `list_inbox_threads`,
 `reply_inbox_email`, `forward_inbox_email`, `create_inbox_draft`, `send_inbox_draft`, ...), `list_logs`, `get_log`,
 `dmarc_check`, `oauth_metadata`/`oauth_register`/`oauth_token`/`oauth_revoke` (an OAuth access token `usa_...` can be
 passed as the key), `email_metrics`, `share_email`, `send_test_email`, `email_insights`, domain claims and
-`domain_insights`, template versions, `update_segment`, `list_segment_contacts`, `segment_metrics`, `contact_stats`,
-`import_contacts`, `create_contact_import`, `list_contact_imports`, `cancel_broadcast`, `duplicate_broadcast`,
-`broadcast_performance`, `broadcast_clicked_links`, webhook events and `rotate_webhook_secret`,
+`domain_insights`, template versions, webhook events and `rotate_webhook_secret`,
 `batch_create_suppressions`, `batch_delete_suppressions` and `stats/2`.
 
-`Usend.list_broadcast_recipients(client, id, type)` requires a `type` (sent, delivered, opened, clicked, bounced,
-complained, unsubscribed, suppressed) and returns rows with `id`, `contact_id`, `email` and optionally `count`,
-`bounce_type`, `clicked_links`. `Usend.get_received_raw/2` and `get_received_attachment/3` return binaries.
+`Usend.get_received_raw/2` and `get_received_attachment/3` return binaries.
 `batch_delete_suppressions` sends a DELETE with a body, which needs a recent OTP.
 
-Not covered: session-only endpoints (organization, billing, members), the `/audiences` routes and `/emails/receiving`
+Not covered: session-only endpoints (organization, billing, members) and the `/emails/receiving`
 aliases. Docs: https://usend.et/docs
